@@ -856,10 +856,7 @@
   }
 
   function notaColorRGB(v){
-    if(v==="A") return [29,102,30];   // verde bandera
-    if(v==="B") return [176,114,12];  // dorado oscurecido para contraste de lectura
-    if(v==="C") return [179,30,36];   // rojo bandera oscurecido
-    return [33,38,31];
+    return [20,22,20]; // texto en blanco y negro: sin color por nota
   }
 
   function generateReport(){
@@ -920,15 +917,17 @@
   function drawConstancia(doc, sec, st, pageW, pageH, marginX){
     let y = 56;
 
-    // ---- Header band: official institutional banner image ----
-    const headerW = pageW - 2*marginX;
+    // ---- Header band: official institutional banner image (smaller, centered) ----
+    const fullW = pageW - 2*marginX;
+    const headerW = fullW * 0.74; // shrink banner so it doesn't dominate the page
     const headerH = headerW * HEADER_IMG_RATIO;
-    doc.addImage(HEADER_IMG_DATA, "JPEG", marginX, 26, headerW, headerH);
+    const headerX = marginX + (fullW - headerW) / 2;
+    doc.addImage(HEADER_IMG_DATA, "JPEG", headerX, 22, headerW, headerH);
 
-    y = 26 + headerH + 30;
+    y = 22 + headerH + 26;
     doc.setFont("helvetica","bold");
     doc.setFontSize(17);
-    doc.setTextColor(15,61,16);
+    doc.setTextColor(20,20,20);
     doc.text("CONSTANCIA DE CONDUCTA", pageW/2, y, {align:"center"});
 
     y += 30;
@@ -979,10 +978,8 @@
     y += 18;
 
     // ---- COMPORTAMIENTO block ----
-    doc.setFillColor(29,102,30);
+    doc.setFillColor(30,30,30);
     doc.rect(marginX, y, pageW-2*marginX, 22, "F");
-    doc.setFillColor(201,138,18);
-    doc.rect(marginX, y, pageW-2*marginX, 2.4, "F"); // thin gold accent line, echoes crest border
     doc.setFont("helvetica","bold");
     doc.setFontSize(11);
     doc.setTextColor(255,255,255);
@@ -995,14 +992,11 @@
     const colCourseW = (pageW-2*marginX)*0.78;
     const colNotaW = (pageW-2*marginX)*0.22;
 
-    doc.setDrawColor(225,217,189);
+    doc.setDrawColor(190,190,190);
     doc.setLineWidth(0.7);
 
     courses.forEach((course, i)=>{
       const rowY = y + i*rowH;
-      doc.setFillColor(i%2===0 ? 255 : 250, i%2===0 ? 253 : 248, i%2===0 ? 245 : 235);
-      doc.rect(marginX, rowY, colCourseW, rowH, "F");
-      doc.rect(marginX+colCourseW, rowY, colNotaW, rowH, "F");
       doc.rect(marginX, rowY, colCourseW, rowH);
       doc.rect(marginX+colCourseW, rowY, colNotaW, rowH);
 
@@ -1021,16 +1015,14 @@
 
     y += courses.length*rowH;
 
-    // PROMEDIO row, highlighted
-    doc.setFillColor(238,247,236);
-    doc.rect(marginX, y, colCourseW, rowH, "F");
-    doc.rect(marginX+colCourseW, y, colNotaW, rowH, "F");
-    doc.setDrawColor(29,102,30);
+    // PROMEDIO row, no fill — bolder black border to stand out, no color
+    doc.setDrawColor(20,20,20);
+    doc.setLineWidth(1);
     doc.rect(marginX, y, colCourseW+colNotaW, rowH);
     doc.line(marginX+colCourseW, y, marginX+colCourseW, y+rowH);
     doc.setFont("helvetica","bold");
     doc.setFontSize(9.6);
-    doc.setTextColor(29,102,30);
+    doc.setTextColor(20,20,20);
     doc.text("PROMEDIO DE COMPORTAMIENTO", marginX+8, y+13.5);
     const pRgb = notaColorRGB(st.promedio);
     doc.setTextColor(pRgb[0],pRgb[1],pRgb[2]);
@@ -1075,17 +1067,17 @@
     const labelW = width*0.34;
     const valueW = width - labelW;
     const rowH = 22;
-    doc.setDrawColor(225,217,189);
+    doc.setDrawColor(190,190,190);
     doc.setLineWidth(0.7);
     rows.forEach((r, i)=>{
       const rowY = y + i*rowH;
-      doc.setFillColor(250,248,235);
+      doc.setFillColor(240,240,240);
       doc.rect(x, rowY, labelW, rowH, "F");
       doc.rect(x, rowY, labelW, rowH);
       doc.rect(x+labelW, rowY, valueW, rowH);
       doc.setFont("helvetica","bold");
       doc.setFontSize(9.5);
-      doc.setTextColor(33,38,31);
+      doc.setTextColor(20,20,20);
       doc.text(r[0], x+8, rowY+14.5);
       doc.setFont("helvetica","normal");
       doc.text(String(r[1]), x+labelW+8, rowY+14.5);
