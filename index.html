@@ -856,7 +856,8 @@
   }
 
   function notaColorRGB(v){
-    return [20,22,20]; // texto en blanco y negro: sin color por nota
+    if(v === "B" || v === "C") return [200,30,30]; // B y C en rojo para destacarlas
+    return [20,22,20]; // resto (A, AC, etc.) en negro
   }
 
   function generateReport(){
